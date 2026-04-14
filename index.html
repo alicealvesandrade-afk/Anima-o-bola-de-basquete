@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Bola de Basquete Quicando</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #222;
+    }
+
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="tela"></canvas>
+
+<script>
+const canvas = document.getElementById("tela");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let bola = {
+  x: canvas.width / 2,
+  y: 100,
+  raio: 40,
+  dy: 0,
+  gravidade: 0.5,
+  amortecimento: 0.9
+};
+
+function desenharBola() {
+  ctx.beginPath();
+  ctx.arc(bola.x, bola.y, bola.raio, 0, Math.PI * 2);
+  ctx.fillStyle = "orange";
+  ctx.fill();
+
+  // linhas da bola
+  ctx.strokeStyle = "black";
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+function animar() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  bola.dy += bola.gravidade;
+  bola.y += bola.dy;
+
+  // colisão com o chão
+  if (bola.y + bola.raio > canvas.height) {
+    bola.y = canvas.height - bola.raio;
+    bola.dy *= -bola.amortecimento;
+  }
+
+  desenharBola();
+  requestAnimationFrame(animar);
+}
+
+animar();
+</script>
+
+</body>
+</html>
